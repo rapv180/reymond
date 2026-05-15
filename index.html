@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Ordenes de Trabajo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="loginView" class="login-shell">
+    <section class="login-panel">
+      <div>
+        <p class="eyebrow">Importadora Medica</p>
+        <h1>Ordenes de Trabajo</h1>
+        <p class="muted">Gestion de clientes, equipos medicos, tecnicos, fotografias e informes PDF.</p>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <label>
+          Usuario
+          <input id="loginUser" autocomplete="username" value="jefe" required>
+        </label>
+        <label>
+          Contrasena
+          <input id="loginPass" type="password" autocomplete="current-password" value="1234" required>
+        </label>
+        <button class="primary" type="submit">Entrar</button>
+        <p class="hint">Demo: jefe / 1234 o tecnico / 1234</p>
+      </form>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div id="sidebarLogo" class="brand-mark">IM</div>
+        <div>
+          <strong id="sidebarCompany">Soporte Tecnico</strong>
+          <span>Equipos medicos</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">Panel</button>
+        <button class="nav-item" data-view="orders">Ordenes</button>
+        <button class="nav-item" data-view="clients">Clientes</button>
+        <button class="nav-item" data-view="equipment">Equipos</button>
+        <button class="nav-item admin-only" data-view="files">Informes PDF</button>
+        <button class="nav-item admin-only" data-view="admin">Administracion</button>
+      </nav>
+      <button id="logoutBtn" class="ghost">Cerrar sesion</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="roleLabel">Administrador</p>
+          <h2 id="viewTitle">Panel</h2>
+        </div>
+        <div class="global-search">
+          <input id="globalSearch" type="search" placeholder="Buscar hospital, cliente, equipo, modelo, serie u orden">
+          <div id="searchResults" class="search-results hidden"></div>
+        </div>
+        <div class="top-actions">
+          <button id="printBtn" class="secondary">Imprimir / PDF</button>
+          <a id="emailBtn" class="secondary" href="#">Enviar correo</a>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="stats-grid">
+          <article class="stat">
+            <span>Pendientes</span>
+            <strong id="pendingCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>En proceso</span>
+            <strong id="progressCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>Concluidas</span>
+            <strong id="doneCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>Equipos</span>
+            <strong id="equipmentCount">0</strong>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="section-head">
+              <h3>Ordenes recientes</h3>
+              <button class="secondary" data-view-link="orders">Ver todas</button>
+            </div>
+            <div id="recentOrders" class="list"></div>
+          </section>
+
+          <section class="panel">
+            <h3>Actividad tecnica</h3>
+            <div class="timeline">
+              <p><strong>Hoy</strong> Revision de ultrasonido asignada a tecnico.</p>
+              <p><strong>Ayer</strong> Informe enviado a cliente con evidencia fotografica.</p>
+              <p><strong>Semana</strong> 3 mantenimientos preventivos concluidos.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="orders" class="view">
+        <div class="content-grid wide-left">
+          <section class="panel">
+            <div class="section-head">
+              <h3>Ordenes de trabajo</h3>
+              <button id="newOrderBtn" class="primary admin-only">Nueva orden</button>
+            </div>
+            <div id="ordersList" class="list"></div>
+          </section>
+
+          <section class="panel">
+            <h3>Editar orden</h3>
+            <form id="orderForm" class="stack">
+              <label>Consecutivo de orden
+                <input id="orderConsecutive" placeholder="OT-0001" required>
+              </label>
+              <label>Cliente
+                <select id="orderClient"></select>
+              </label>
+              <label>Equipo
+                <select id="orderEquipment"></select>
+              </label>
+              <label>Tecnico
+                <select id="orderTech">
+                  <option>tecnico</option>
+                  <option>Carlos</option>
+                  <option>Maria</option>
+                </select>
+              </label>
+              <div class="two-cols">
+                <label>Tipo de servicio
+                  <select id="orderType">
+                    <option>M. Preventivo</option>
+                    <option>M. Correctivo</option>
+                    <option>Revision</option>
+                    <option>Instalacion</option>
+                    <option>Capacitacion</option>
+                    <option>Soporte</option>
+                  </select>
+                </label>
+                <label>Estado
+                  <select id="orderStatus">
+                    <option>Pendiente</option>
+                    <option>En proceso</option>
+                    <option>En espera del cliente</option>
+                    <option>En espera de repuestos</option>
+                    <option>Concluida</option>
+                  </select>
+                </label>
+              </div>
+              <label>Trabajos realizados
+                <textarea id="orderWork" rows="5"></textarea>
+              </label>
+              <label>Observaciones / pendientes
+                <textarea id="orderNotes" rows="4"></textarea>
+              </label>
+              <label class="file-label">Fotos del equipo o evidencia
+                <input id="photoInput" type="file" accept="image/*" multiple>
+              </label>
+              <div id="photoPreview" class="photo-grid"></div>
+              <button class="primary" type="submit">Guardar orden</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="clients" class="view">
+        <div class="content-grid">
+          <section class="panel">
+            <h3>Clientes</h3>
+            <div id="clientsList" class="list"></div>
+          </section>
+          <section class="panel">
+            <h3>Nuevo cliente</h3>
+            <form id="clientForm" class="stack">
+              <label>Nombre<input id="clientName" required></label>
+              <label>Departamento<input id="clientDept" required></label>
+              <label>Responsable<input id="clientContact" required></label>
+              <label>Correo<input id="clientEmail" type="email" required></label>
+              <button class="primary" type="submit">Guardar cliente</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="equipment" class="view">
+        <div class="content-grid">
+          <section class="panel">
+            <h3>Equipos medicos</h3>
+            <div id="equipmentList" class="list"></div>
+          </section>
+          <section class="panel">
+            <h3>Nuevo equipo</h3>
+            <form id="equipmentForm" class="stack">
+              <label>Cliente<select id="equipmentClient"></select></label>
+              <label>Equipo<input id="equipmentName" required></label>
+              <div class="two-cols">
+                <label>Marca<input id="equipmentBrand" required></label>
+                <label>Modelo<input id="equipmentModel" required></label>
+              </div>
+              <label>Serie<input id="equipmentSerial" required></label>
+              <button class="primary" type="submit">Guardar equipo</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="admin" class="view">
+        <div class="content-grid">
+          <section class="panel">
+            <h3>Empresa y dominio</h3>
+            <form id="companyForm" class="stack">
+              <label>Nombre de empresa<input id="companyName" required></label>
+              <label>Dominio o direccion web<input id="companyDomain" placeholder="app.tuempresa.com" required></label>
+              <label>Correo principal<input id="companyEmail" type="email" required></label>
+              <label>Telefono<input id="companyPhone" required></label>
+              <label>Direccion<textarea id="companyAddress" rows="3"></textarea></label>
+              <label class="file-label">Logo de empresa
+                <input id="logoInput" type="file" accept="image/*">
+              </label>
+              <div id="logoPreview" class="logo-preview">IM</div>
+              <button class="primary" type="submit">Guardar configuracion</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h3>Usuarios tecnicos</h3>
+            <form id="userForm" class="stack">
+              <label>Nombre completo<input id="techName" required></label>
+              <label>Usuario<input id="techUser" required></label>
+              <label>Contrasena<input id="techPass" type="password" required></label>
+              <button class="primary" type="submit">Crear tecnico</button>
+            </form>
+            <div class="section-divider"></div>
+            <div id="usersList" class="list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="files" class="view">
+        <div class="content-grid wide-left">
+          <section class="panel">
+            <div class="section-head">
+              <h3>Administrador de informes PDF</h3>
+              <input id="filesSearch" type="search" placeholder="Filtrar informes">
+            </div>
+            <div id="filesList" class="list"></div>
+          </section>
+
+          <section class="panel">
+            <h3>Vista rapida</h3>
+            <div id="filesPreview" class="file-preview"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="report" class="view">
+        <article id="reportSheet" class="report-sheet">
+          <header class="report-header">
+            <div id="reportLogo" class="brand-mark large">IM</div>
+            <div>
+              <h2>Orden de Trabajo Soporte Tecnico</h2>
+              <p>Informe tecnico generado desde el sistema</p>
+            </div>
+          </header>
+          <div id="reportContent"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

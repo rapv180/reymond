@@ -1,0 +1,10 @@
+{
+  "name": "sistema-ordenes-web",
+  "version": "1.0.0",
+  "description": "Sistema web local para ordenes de trabajo biomedico.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "private": true
+}

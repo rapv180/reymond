@@ -1,0 +1,92 @@
+﻿{
+    "selectedOrderId":  1,
+    "users":  {
+                  "jefe":  {
+                               "password":  "1234",
+                               "role":  "Administrador",
+                               "name":  "Jefe"
+                           },
+                  "tecnico":  {
+                                  "password":  "1234",
+                                  "role":  "Tecnico",
+                                  "name":  "tecnico"
+                              }
+              },
+    "company":  {
+                    "name":  "Importadora Medica",
+                    "domain":  "app.importadoramedica.com",
+                    "email":  "impormedsa@hotmail.com",
+                    "phone":  "2293-8747",
+                    "address":  "Residencial El Prado Casa A-23, Km 16.8 carretera a Masaya, Nicaragua.",
+                    "logo":  ""
+                },
+    "clients":  [
+                    {
+                        "id":  1,
+                        "name":  "Hospital Bertha Calderon",
+                        "dept":  "Managua",
+                        "contact":  "Responsable de mantenimiento",
+                        "email":  "cliente@hospital.com"
+                    },
+                    {
+                        "id":  2,
+                        "name":  "Clinica Central",
+                        "dept":  "Masaya",
+                        "contact":  "Direccion medica",
+                        "email":  "contacto@clinica.com"
+                    }
+                ],
+    "equipment":  [
+                      {
+                          "id":  1,
+                          "clientId":  1,
+                          "name":  "Ultrasonido",
+                          "brand":  "Mindray",
+                          "model":  "DC-40",
+                          "serial":  "US-2026-001"
+                      },
+                      {
+                          "id":  2,
+                          "clientId":  2,
+                          "name":  "Monitor de signos vitales",
+                          "brand":  "CMS",
+                          "model":  "7100",
+                          "serial":  "CMS-7781"
+                      }
+                  ],
+    "orders":  [
+                   {
+                       "id":  1,
+                       "clientId":  1,
+                       "equipmentId":  1,
+                       "tech":  "tecnico",
+                       "type":  "M. Correctivo",
+                       "status":  "En proceso",
+                       "warranty":  "No",
+                       "work":  "Se revisa falla reportada en imagen. Pendiente prueba completa con transductor.",
+                       "notes":  "Cliente solicita informe con evidencia fotografica.",
+                       "photos":  [
+
+                                  ],
+                       "createdAt":  "2026-05-13",
+                       "consecutive":  "OT-0001"
+                   },
+                   {
+                       "id":  2,
+                       "clientId":  2,
+                       "equipmentId":  2,
+                       "tech":  "Sin asignar",
+                       "type":  "M. Preventivo",
+                       "status":  "Pendiente",
+                       "warranty":  "Si",
+                       "work":  "Orden programada para mantenimiento preventivo.",
+                       "notes":  "Coordinar visita con responsable.",
+                       "photos":  [
+
+                                  ],
+                       "createdAt":  "2026-05-13",
+                       "consecutive":  "OT-0002"
+                   }
+               ],
+    "nextOrderNumber":  3
+}
